@@ -86,6 +86,7 @@
   "resultado.paridadeOk": "Cada trecho geométrico teve número par de lances: o erro de índice das miras se cancela.",
   "resultado.foraDica": "Ec passou da tolerância. Confira: visadas iguais, número par de lances e mira fincada parada.",
   "resultado.perfil": "Perfil longitudinal levantado",
+  "resultado.perfilExagero": "{perfil} (escala vertical exagerada {exagero}×)",
   "resultado.csv": "Baixar caderneta (CSV)",
   "resultado.imprimir": "Imprimir",
   "resultado.jogarDeNovo": "Jogar de novo",

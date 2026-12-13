@@ -86,6 +86,7 @@
   "resultado.paridadeOk": "Every differential stretch had an even number of setups: the rods' index error cancels out.",
   "resultado.foraDica": "Ec exceeded the tolerance. Check: balanced sights, an even number of setups and planting the rod while stopped.",
   "resultado.perfil": "Surveyed longitudinal profile",
+  "resultado.perfilExagero": "{perfil} (vertical scale exaggerated {exagero}×)",
   "resultado.csv": "Download field book (CSV)",
   "resultado.imprimir": "Print",
   "resultado.jogarDeNovo": "Play again",

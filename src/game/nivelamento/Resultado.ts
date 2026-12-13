@@ -14,6 +14,7 @@ import { Menu } from '../ui/menu.ts';
 import { el } from '../ui/overlay.ts';
 import { estrelasTexto, formatarTempo } from '../ui/tempo.ts';
 import { fmt } from './ControleLevantamento.ts';
+import { escalaPerfil } from './escalaPerfil.ts';
 
 export interface AcoesResultado {
   jogarDeNovo(): void;
@@ -39,7 +40,7 @@ function svgEl(tag: string, atributos: Record<string, string | number>): SVGElem
 }
 
 /** Perfil verdadeiro do terreno (cinza) × pontos levantados com as cotas calculadas (laranja). */
-function perfilLevantado(d: DadosResultado): SVGElement {
+function perfilLevantado(d: DadosResultado): { svg: SVGElement; exagero: number } {
   const { perfil } = d.fase;
   const secoes = d.nivelamento.fechadas;
   const rnInicial = secoes[0]!.rnInicial;
@@ -58,10 +59,16 @@ function perfilLevantado(d: DadosResultado): SVGElement {
   const xb = rnFinal.x + 4;
   const zs: number[] = pontos.map((p) => p[1]);
   for (let x = xa; x <= xb; x += 1) zs.push(perfil.z(x) ?? zs[0]!);
-  const za = Math.min(...zs) - 0.5;
-  const zb = Math.max(...zs) + 0.5;
   const W = 320;
   const H = 70;
+  const { za, zb, exagero } = escalaPerfil({
+    xa,
+    xb,
+    za: Math.min(...zs) - 0.5,
+    zb: Math.max(...zs) + 0.5,
+    largura: W,
+    altura: H,
+  });
   const sx = (x: number) => ((x - xa) / (xb - xa)) * W;
   const sy = (z: number) => H - ((z - za) / (zb - za)) * H;
   const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'perfil-svg', role: 'img' });
@@ -80,7 +87,7 @@ function perfilLevantado(d: DadosResultado): SVGElement {
   );
   for (const [x, z] of pontos)
     svg.appendChild(svgEl('circle', { cx: sx(x), cy: sy(z), r: 2.5, class: 'perfil-ponto' }));
-  return svg;
+  return { svg, exagero };
 }
 
 export class TelaResultado {
@@ -179,7 +186,12 @@ export class TelaResultado {
     }
 
     const figura = el('figure', 'resultado-perfil');
-    figura.append(perfilLevantado(d), el('figcaption', '', t('resultado.perfil')));
+    const { svg, exagero } = perfilLevantado(d);
+    const legenda = t('resultado.perfilExagero', {
+      perfil: t('resultado.perfil'),
+      exagero: fmt(exagero, exagero < 2 ? 1 : 0),
+    });
+    figura.append(svg, el('figcaption', '', legenda));
     raiz.appendChild(figura);
     raiz.appendChild(tabelaCaderneta(nf.linhasCaderneta()));
     raiz.appendChild(

@@ -14,7 +14,7 @@ const TABELA: Record<
   string,
   { mundo: 1 | 2; visadaM: number; abismos: number; greide: readonly [number, number]; alternativa?: boolean }
 > = {
-  '1-1': { mundo: 1, visadaM: 30, abismos: 0, greide: [0, 0.02] },
+  '1-1': { mundo: 1, visadaM: 30, abismos: 0, greide: [0.02, 0.08] },
   '1-2': { mundo: 1, visadaM: 30, abismos: 0, greide: [0.02, 0.06] },
   '1-3': { mundo: 1, visadaM: 35, abismos: 1, greide: [0.02, 0.06] },
   '1-4': { mundo: 1, visadaM: 40, abismos: 1, greide: [0.08, 0.12], alternativa: true },
