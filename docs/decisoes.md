@@ -160,6 +160,8 @@ Fora de escopo: desafiante CPU/fantasma, online, mais de 2 jogadores, melhor de 
 | Bônus | Têm caixa e piquetes, mas nenhuma criatura. | Desafio de precisão (1-B) e de velocidade (2-B); os inimigos descaracterizariam. |
 | Fases de teste | Continuam na base de campo; saves antigos que citam `teste-00x` não são migrados. | O mapa agora usa os ids reais; os saves de teste eram provisórios. |
 | Avisos do validador | Tédio (> 15 s de caminhada sem decisão) e tempo mínimo fora de 25–180 s avisam sem reprovar; a paridade aparece como informação ("mínimo ímpar"). | O mínimo ímpar não é erro: o jogador completa com um lance a mais. |
+| Relevo da 1-1 (2026-12-13) | Começo plano (tutorial) e depois três morrotes com baixadas entre eles, até 2,6 m de desnível (cota 100,0–102,6 m), em trechos de cosseno entre picos e vales; greide máximo 8 % (antes: ondulação de 0,54 m, ≤ 2 %). | Pedido do autor: a 1-1 parecia totalmente plana no jogo (0,54 m ≈ 9 px), mas o perfil do resultado, esticado na vertical, mostrava morros; e terreno plano é entediante (FR-008). Com 1 m = 16 px a tela cobre ≈ 24 m, e abaixo de ~6 % a rampa mal aparece. Os morrotes são curtos (bem diferentes das subidas longas da 1-4), e a fase continua nivelável em 4 lances, com o mesmo tempo mínimo. |
+| Exagero vertical do perfil do resultado | Limitado a 10× e informado na legenda ("escala vertical exagerada N×"). | Sem limite, o quadro de 320 × 70 esticava qualquer ondulação até a altura toda; com a escala declarada, o desenho corresponde ao terreno. |
 
 ### Spec 008 (áudio implementado) — 2026-12-04
 

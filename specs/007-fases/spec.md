@@ -61,7 +61,7 @@ fase.
 
   | Fase | Nome | Conteúdo didático | Relevo (greide) | Abismos/trig. | Visada máx. (provisória) |
   |---|---|---|---|---|---|
-  | 1-1 | Primeiro lance | tutorial: ré, vante, nível no meio | plano (≤ 2 %) | não | 30 m |
+  | 1-1 | Primeiro lance | tutorial: ré, vante, nível no meio | suave, com morrotes e baixadas (2–8 %) | não | 30 m |
   | 1-2 | Coxilhas | faixa encolhe em ondulações; poças no ponto médio (diferença ≤ 2 m) | ≤ 6 % | não | 30 m |
   | 1-3 | O primeiro abismo | introduz nivelamento trigonométrico | ≤ 6 % | 1 | 35 m |
   | 1-4 | Subida do morro | lances curtos em subida; paridade de lances | 8–12 % | 1 | 40 m |
